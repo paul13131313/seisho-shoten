@@ -46,7 +46,7 @@ const SYSTEM_PROMPT = `あなたは「生成書店」の選書AIです。
 export async function selectBooks(query: string): Promise<ClaudeResponse> {
   const message = await client.messages.create({
     model: 'claude-sonnet-5-5',
-    max_tokens: 1024,
+    max_tokens: 8000,
     system: SYSTEM_PROMPT,
     messages: [
       {
