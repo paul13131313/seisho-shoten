@@ -47,6 +47,8 @@ export async function selectBooks(query: string): Promise<ClaudeResponse> {
   const message = await client.messages.create({
     model: 'claude-sonnet-5-5',
     max_tokens: 8000,
+    // 前置きの思考を省いて、関数の制限時間（60秒）内に返す
+    thinking: { type: 'between_tools' },
     system: SYSTEM_PROMPT,
     messages: [
       {
@@ -54,7 +56,7 @@ export async function selectBooks(query: string): Promise<ClaudeResponse> {
         content: query,
       },
     ],
-  });
+  } as unknown as Parameters<typeof client.messages.create>[0]) as Anthropic.Message;
 
   const textBlock = message.content.find((block) => block.type === 'text');
   if (!textBlock || textBlock.type !== 'text') {
